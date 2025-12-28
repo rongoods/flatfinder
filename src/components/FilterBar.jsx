@@ -7,9 +7,20 @@ const FilterBar = ({
     onKiezChange,
     filters,
     onFilterToggle,
-    onNumericChange
+    onNumericChange,
+    t
 }) => {
     const [showFilters, setShowFilters] = React.useState(false);
+
+    // Map kieze from data to translation keys
+    const kiezMap = {
+        'ALL': 'all',
+        'PRENZLAUER BERG': 'prenzlauerBerg',
+        'KREUZBERG': 'kreuzberg',
+        'MITTE': 'mitte',
+        'NEUKÖLLN': 'neukoelln',
+        'CHARLOTTENBURG': 'charlottenburg'
+    };
 
     return (
         <div style={{ position: 'sticky', top: 0, backgroundColor: 'var(--paper)', zIndex: 10 }}>
@@ -42,7 +53,7 @@ const FilterBar = ({
                                 fontSize: '0.7rem'
                             }}
                         >
-                            {kiez}
+                            {t(kiezMap[kiez])}
                         </button>
                     ))}
                 </div>
@@ -60,7 +71,7 @@ const FilterBar = ({
                         transition: 'all 0.2s ease'
                     }}
                 >
-                    {showFilters ? 'FILTERS −' : 'FILTERS +'}
+                    {t('filters')} {showFilters ? '−' : '+'}
                 </button>
             </div>
 
@@ -85,7 +96,7 @@ const FilterBar = ({
                                 textDecoration: filters.altbauOnly ? 'underline' : 'none'
                             }}
                         >
-                            ALTBAU ONLY
+                            {t('altbauOnly')}
                         </button>
 
                         <button
@@ -97,7 +108,7 @@ const FilterBar = ({
                                 textDecoration: filters.anmeldungReady ? 'underline' : 'none'
                             }}
                         >
-                            ANMELDUNG READY
+                            {t('anmeldungReady')}
                         </button>
 
                         <button
@@ -109,7 +120,7 @@ const FilterBar = ({
                                 textDecoration: filters.petsAllowed ? 'underline' : 'none'
                             }}
                         >
-                            ANIMALS ALLOWED
+                            {t('petsAllowed')}
                         </button>
                     </div>
 
@@ -121,20 +132,40 @@ const FilterBar = ({
                         gap: '2rem',
                         borderBottom: 'var(--hairline)'
                     }}>
+                        <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                                <label className="utility" style={{ fontSize: '0.6rem', opacity: 0.5 }}>{t('zipCode')}</label>
+                                <input
+                                    type="text"
+                                    maxLength="5"
+                                    placeholder="10119"
+                                    value={filters.zipCode || ''}
+                                    onChange={(e) => onNumericChange('zipCode', e.target.value)}
+                                    style={{ width: '80px', border: 'none', borderBottom: 'var(--hairline)', fontSize: '0.7rem', padding: '2px', textAlign: 'left', letterSpacing: '0.2em' }}
+                                />
+                            </div>
+                            <NumberSelector
+                                label={t('radius')}
+                                options={[1, 2, 3, 5, 10]}
+                                value={filters.radius}
+                                onChange={(val) => onNumericChange('radius', val)}
+                                suffix="km"
+                            />
+                        </div>
                         <NumberSelector
-                            label="Min Rooms"
+                            label={t('minRooms')}
                             options={[1, 1.5, 2, 2.5, 3, 3.5, 4, 5]}
                             value={filters.minRooms}
                             onChange={(val) => onNumericChange('minRooms', val)}
                         />
                         <NumberSelector
-                            label="Min Bed"
+                            label={t('minBed')}
                             options={[1, 2, 3, 4]}
                             value={filters.minBedrooms}
                             onChange={(val) => onNumericChange('minBedrooms', val)}
                         />
                         <NumberSelector
-                            label="Min m²"
+                            label={t('minSize')}
                             options={[40, 60, 80, 100, 120, 150]}
                             value={filters.minSize}
                             onChange={(val) => onNumericChange('minSize', val)}

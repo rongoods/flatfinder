@@ -1,6 +1,6 @@
 import React from 'react';
 
-const NumberSelector = ({ label, options, value, onChange }) => {
+const NumberSelector = ({ label, options, value, onChange, suffix = '+' }) => {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <label className="utility" style={{ fontSize: '0.6rem', opacity: 0.5 }}>{label}</label>
@@ -27,7 +27,7 @@ const NumberSelector = ({ label, options, value, onChange }) => {
                             textAlign: 'center'
                         }}
                     >
-                        {opt}{label === 'Min m²' ? '+' : '+'}
+                        {opt}{suffix}
                     </button>
                 ))}
             </div>
